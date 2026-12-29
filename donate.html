@@ -3,12 +3,57 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://adjvptkzyckkvewbfmzf.supabase.co" crossorigin>
+<script>
+  // Speed (Akash, Dec 29 2026 19:28): ask the database while the page is still opening, all three questions together.
+  // The public key goes in the address, not a header, so the browser needs one trip per question instead of two.
+  var SUPABASE_URL = 'https://adjvptkzyckkvewbfmzf.supabase.co';
+  var SUPABASE_ANON_KEY = 'sb_publishable_OfcfAkUyxd9oXKeGvVxBIw_KxUV9TzE';
+  // A copy of the current fundraiser's words, so title and story show the moment the page opens. The database is still asked
+  // every time and always wins. If the fundraiser was changed since, the preview tags no longer match and the copy is not shown.
+  var SAVED_CAMPAIGN = {"id": "d930e125-234d-4835-a47e-79415282536b", "title": "Urgent: Emergency Medical & Therapy Fund for a 17 and 19 year old sisters", "description": "Home of Beautiful Souls Foundation is raising donations for a 17 and 19 year old sisters. The older sister reached out to HOBS after the younger sister attempted suicide.\n\nThey have both lost their father at a very young age and come from an abusive home environment because of which they are experiencing clinical Depression and are at a very high risk of suicide.\n\nThe younger sister aged 17 has been clinically diagnosed with OCD and depression and requires therapy and psychiatric meds.\n\nAnd the the older sister aged 19 has also been clinically diagnosed with depression and C-PTSD and requires therapy and medications.\n\nMedical Shield for the 17-Year-Old Sister:\n\nSpecialized Therapy & Rehab (6 Months): ₹48,000\nPsychiatric Medications (6 Months): ₹12,000\n\nMedical Shield for the 19-Year-Old Sister:\n\nTrauma Therapy (6 Months): ₹36,000\nPsychiatric Medications (6 Months): ₹6,000", "goal_amount": 102000, "image_url": null};
+  function dbGet(path){
+    var url = SUPABASE_URL + '/rest/v1/' + path + '&apikey=' + SUPABASE_ANON_KEY;
+    function go(){ return fetch(url, { cache: 'no-store' }).then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }); }
+    return go().catch(function(){ return new Promise(function(ok){ setTimeout(ok, 1000); }).then(go); })
+      .then(function(data){ return { data: data }; }, function(error){ return { error: error }; });
+  }
+  function askCampaign(){ return dbGet('donation_campaigns?select=*&is_active=eq.true&order=created_at.desc&limit=1'); }
+  function askTotals(){ return dbGet('donations?select=amount,campaign_id&payment_confirmed=eq.true'); }
+  function askDonors(id){ return dbGet('rpc/public_donors?p_campaign=' + encodeURIComponent(id)); }
+  function escapeHtml(s){
+    return (s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  // Only bold is supported, deliberately -- description text is admin-entered via a plain
+  // textarea, not a rich editor, so **like this** is the simplest way to mark emphasis without
+  // needing any UI change there. Escaping first means nothing else in the text can ever render
+  // as HTML, even if someone pastes something that looks like a tag.
+  function renderCampaignDescription(raw){
+    var escaped = escapeHtml(raw);
+    var bolded = escaped.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+    return bolded.split(/\n\s*\n/).map(function(para){ return '<p style="margin:0 0 12px;">' + para.replace(/\n/g, '<br>') + '</p>'; }).join('');
+  }
+
+  function savedCampaignIsCurrent(){
+    var tag = function(p){ var m = document.querySelector('meta[property="og:' + p + '"]'); return m ? m.content : ''; };
+    var flat = function(s){ return (s || '').replace(/\*\*(.+?)\*\*/g, '$1').replace(/\s+/g, ' ').trim(); };
+    return tag('title') === SAVED_CAMPAIGN.title && flat(SAVED_CAMPAIGN.description).indexOf(flat(tag('description')).replace(/…$/, '')) === 0;
+  }
+  function showCampaignWords(c){
+    document.getElementById('campaignTitle').textContent = c.title;
+    document.getElementById('campaignDesc').innerHTML = renderCampaignDescription(c.description || '');
+    var imgEl = document.getElementById('campaignImage');
+    if(c.image_url){ if(imgEl.src !== c.image_url) imgEl.src = c.image_url; imgEl.alt = c.title; imgEl.style.display = 'block'; } else { imgEl.style.display = 'none'; }
+    document.getElementById('goalLabel').textContent = 'of ₹' + parseFloat(c.goal_amount).toLocaleString('en-IN') + ' goal';
+  }
+  var early = { campaign: askCampaign(), totals: askTotals(), donors: askDonors(SAVED_CAMPAIGN.id) };
+</script>
 <title>Support HOBS — Home of Beautiful Souls Foundation</title>
 <meta property="og:title" content="Urgent: Emergency Medical &amp; Therapy Fund for a 17 and 19 year old sisters">
 <meta property="og:description" content="Home of Beautiful Souls Foundation is raising donations for a 17 and 19 year old sisters. The older sister reached out to HOBS after the younger sister attempted suicide. They have both lost their father at a very young age and come from an abusive home environment because of which they are…">
 <meta property="og:image" content="https://app.homeofbeautifulsouls.com/logo.png">
 <meta property="og:type" content="website">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Urgent: Emergency Medical &amp; Therapy Fund for a 17 and 19 year old sisters">
 <meta name="twitter:description" content="Home of Beautiful Souls Foundation is raising donations for a 17 and 19 year old sisters. The older sister reached out to HOBS after the younger sister attempted suicide. They have both lost their father at a very young age and come from an abusive home environment because of which they are…">
 <meta name="twitter:image" content="https://app.homeofbeautifulsouls.com/logo.png">
@@ -79,10 +124,15 @@
     <p class="desc" id="campaignDesc"></p>
     <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%;"></div></div>
     <div class="stats">
-      <span class="raised" id="raisedLabel">₹0 raised</span>
-      <span class="goal" id="goalLabel">of ₹0 goal</span>
+      <span class="raised" id="raisedLabel">&nbsp;</span>
+      <span class="goal" id="goalLabel">&nbsp;</span>
     </div>
   </div>
+
+  <script>
+    var activeCampaign = null;
+    if(savedCampaignIsCurrent()){ activeCampaign = SAVED_CAMPAIGN; showCampaignWords(SAVED_CAMPAIGN); }
+  </script>
 
   <div class="card">
     <input type="text" id="donorName" placeholder="Your name (optional)">
@@ -153,31 +203,13 @@
   </div>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 <script>
-  var SUPABASE_URL = 'https://adjvptkzyckkvewbfmzf.supabase.co';
-  var SUPABASE_ANON_KEY = 'sb_publishable_OfcfAkUyxd9oXKeGvVxBIw_KxUV9TzE';
-  var sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-  var activeCampaign = null;
-
-  function escapeHtml(s){
-    return (s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  }
-  // Only bold is supported, deliberately -- description text is admin-entered via a plain
-  // textarea, not a rich editor, so **like this** is the simplest way to mark emphasis without
-  // needing any UI change there. Escaping first means nothing else in the text can ever render
-  // as HTML, even if someone pastes something that looks like a tag.
-  function renderCampaignDescription(raw){
-    var escaped = escapeHtml(raw);
-    var bolded = escaped.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
-    return bolded.split(/\n\s*\n/).map(function(para){ return '<p style="margin:0 0 12px;">' + para.replace(/\n/g, '<br>') + '</p>'; }).join('');
-  }
 
   function loadCampaign(){
+    var ahead = early; early = null; // the head start is used once; later refreshes ask again
     Promise.all([
-      sb.from('donation_campaigns').select('*').eq('is_active', true).order('created_at', {ascending:false}).limit(1),
-      sb.from('donations').select('amount, campaign_id').eq('payment_confirmed', true)
+      ahead ? ahead.campaign : askCampaign(),
+      ahead ? ahead.totals : askTotals()
     ]).then(function(results){
       var campaignRes = results[0], donationsRes = results[1];
       if(campaignRes.error || !campaignRes.data || campaignRes.data.length === 0){
@@ -187,22 +219,18 @@
       }
       var c = campaignRes.data[0];
       activeCampaign = c;
-      document.getElementById('campaignTitle').textContent = c.title;
-      document.getElementById('campaignDesc').innerHTML = renderCampaignDescription(c.description || '');
-      var imgEl = document.getElementById('campaignImage');
-      if(c.image_url){ imgEl.src = c.image_url; imgEl.alt = c.title; imgEl.style.display = 'block'; } else { imgEl.style.display = 'none'; }
+      showCampaignWords(c);
       var raised = (donationsRes.data || []).filter(function(d){ return d.campaign_id === c.id; }).reduce(function(sum, d){ return sum + parseFloat(d.amount); }, 0);
       var pct = Math.min(100, Math.round((raised / parseFloat(c.goal_amount)) * 100));
       document.getElementById('progressFill').style.width = pct + '%';
       document.getElementById('raisedLabel').textContent = '₹' + raised.toLocaleString('en-IN') + ' raised';
-      document.getElementById('goalLabel').textContent = 'of ₹' + parseFloat(c.goal_amount).toLocaleString('en-IN') + ' goal';
-      loadDonors(c.id);
+      loadDonors(c.id, ahead && c.id === SAVED_CAMPAIGN.id ? ahead.donors : null);
     });
   }
 
   // #2001: only confirmed payments, names already shortened or hidden by the database (public_donors).
-  function loadDonors(campaignId){
-    sb.rpc('public_donors', { p_campaign: campaignId }).then(function(res){
+  function loadDonors(campaignId, ahead){
+    (ahead || askDonors(campaignId)).then(function(res){
       var rows = (!res.error && res.data) || [];
       document.getElementById('donorsBand').hidden = rows.length === 0;
       if(!rows.length) return;
@@ -257,6 +285,21 @@
     };
   });
 
+  // Razorpay is needed only for paying, so it loads after the page has shown. Tapping Continue waits for it if needed.
+  var razorpayLoading = null;
+  function loadRazorpay(){
+    if(window.Razorpay) return Promise.resolve();
+    if(!razorpayLoading) razorpayLoading = new Promise(function(ok, fail){
+      var s = document.createElement('script');
+      s.src = 'https://checkout.razorpay.com/v1/checkout.js';
+      s.onload = ok;
+      s.onerror = function(){ razorpayLoading = null; s.remove(); fail(new Error('Razorpay did not load')); };
+      document.head.appendChild(s);
+    });
+    return razorpayLoading;
+  }
+  window.addEventListener('load', function(){ loadRazorpay().catch(function(){}); });
+
   var pendingAmount = null, pendingName = null;
   document.getElementById('continueBtn').onclick = function(){
     var amount = parseFloat(document.getElementById('donateAmount').value);
@@ -290,10 +333,10 @@
     btn.textContent = 'Preparing payment…';
     document.getElementById('statusMsg').textContent = '';
 
-    fetch('https://adjvptkzyckkvewbfmzf.supabase.co/functions/v1/create-razorpay-order', {
+    loadRazorpay().then(function(){ return fetch('https://adjvptkzyckkvewbfmzf.supabase.co/functions/v1/create-razorpay-order', {
       method: 'POST', headers: {'Content-Type':'application/json'},
       body: JSON.stringify({ campaign_id: activeCampaign.id, amount: pendingAmount, donor_name: pendingName || null, donor_email: pendingEmail, show_name: !document.getElementById('donateAnon').checked })
-    }).then(function(r){ return r.json(); }).then(function(order){
+    }); }).then(function(r){ return r.json(); }).then(function(order){
       btn.disabled = false;
       btn.textContent = 'Continue to Payment';
       if(order.error){
