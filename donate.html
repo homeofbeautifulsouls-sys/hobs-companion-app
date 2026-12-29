@@ -8,14 +8,14 @@
 <meta property="og:description" content="Home of Beautiful Souls Foundation is raising donations for a 17 and 19 year old sisters. The older sister reached out to HOBS after the younger sister attempted suicide. They have both lost their father at a very young age and come from an abusive home environment because of which they are…">
 <meta property="og:image" content="https://app.homeofbeautifulsouls.com/logo.png">
 <meta property="og:type" content="website">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Urgent: Emergency Medical &amp; Therapy Fund for a 17 and 19 year old sisters">
 <meta name="twitter:description" content="Home of Beautiful Souls Foundation is raising donations for a 17 and 19 year old sisters. The older sister reached out to HOBS after the younger sister attempted suicide. They have both lost their father at a very young age and come from an abusive home environment because of which they are…">
 <meta name="twitter:image" content="https://app.homeofbeautifulsouls.com/logo.png">
 <style>
   * { box-sizing: border-box; }
   body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #FFF8F0; color: #2A2013; margin: 0; padding: 0; }
-  .wrap { max-width: 480px; margin: 0 auto; padding: 24px 20px 60px; }
+  .wrap { max-width: 480px; margin: 0 auto; padding: 24px 20px 40px; }
   .logo { display: block; height: 40px; margin-bottom: 24px; }
   h1 { color: #2E5090; font-size: 22px; margin: 0 0 6px; }
   .desc { color: #5C6B94; font-size: 14px; line-height: 1.6; margin: 0 0 20px; }
@@ -36,6 +36,36 @@
   .status { text-align: center; font-size: 13px; margin-top: 14px; min-height: 18px; }
   .footer-note { text-align: center; font-size: 11px; color: #B0AA98; margin-top: 24px; }
   .footer-note a { color: #6690D6; }
+  .show-name { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 13.5px; margin-bottom: 8px; cursor: pointer; }
+  .show-name input { width: 20px; height: 20px; margin: 0; padding: 0; flex-shrink: 0; accent-color: #2E5090; }
+  .band { padding: 32px 0; }
+  .band .in { max-width: 480px; margin: 0 auto; padding: 0 20px; }
+  .band h2 { color: #2E5090; font-size: 20px; line-height: 1.3; margin: 0; }
+  .band p { margin: 0; }
+  .d-row { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid #EEE0C4; }
+  .d-who { flex: 1; min-width: 0; }
+  .d-name { font-weight: 700; font-size: 14px; overflow-wrap: anywhere; }
+  .d-date { font-size: 12px; color: #5C6B94; }
+  .d-amt { font-weight: 700; font-size: 16px; color: #2F7550; white-space: nowrap; }
+  .av { width: 40px; height: 40px; border-radius: 50%; background: #FDB913; color: #2E5090; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; }
+  .more { display: block; width: 100%; min-height: 46px; margin-top: 12px; border-radius: 12px; border: 1px solid #6690D6; background: #FFFFFF; color: #2E5090; font-size: 14px; font-weight: 700; font-family: inherit; cursor: pointer; }
+  .rev { background: #FFFFFF; border-radius: 20px; padding: 18px; margin-bottom: 12px; font-size: 14px; line-height: 1.6; }
+  .rev .stars { color: #FDB913; font-size: 16px; }
+  .rev .words { margin: 6px 0 12px; }
+  .rev .d-row { padding-bottom: 0; }
+  .rev .d-name { color: #2E5090; }
+  .nums { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+  .nums div { background: #FFFFFF; border-radius: 14px; padding: 14px 8px; text-align: center; font-size: 13px; }
+  .nums div:last-child { grid-column: span 2; }
+  .nums strong { display: block; font-size: 24px; color: #2E5090; line-height: 1.3; }
+  .site-footer { background: #2E5090; color: #FFFFFF; font-size: 13.5px; line-height: 1.6; }
+  .site-footer a { color: #FFFFFF; text-decoration: none; display: block; padding: 7px 0; }
+  .site-footer h3 { color: #FDB913; font-size: 14px; margin: 22px 0 4px; }
+  .site-footer .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .site-footer .badge { display: inline-block; border: 1px solid #FDB913; color: #FDB913; border-radius: 20px; padding: 4px 12px; font-size: 12px; margin-top: 12px; }
+  .site-footer a.wa { background: #FDB913; color: #2E5090; text-align: center; border-radius: 12px; padding: 12px; margin: 14px 0 18px; font-weight: 700; }
+  .site-footer .legal { font-size: 12px; border-top: 1px solid #6690D6; padding-top: 14px; }
+  [hidden] { display: none !important; }
 </style>
 </head>
 <body>
@@ -56,6 +86,7 @@
 
   <div class="card">
     <input type="text" id="donorName" placeholder="Your name (optional)">
+    <label class="show-name"><input type="checkbox" id="donateAnon">Donate anonymously</label>
     <input type="email" id="donorEmail" placeholder="Your email">
     <p id="donorEmailError" style="display:none;color:#C77B7B;font-size:12px;margin:-6px 0 8px;">Please enter a valid email — Razorpay requires this to process payment.</p>
     <input type="number" id="donateAmount" placeholder="Amount (₹)">
@@ -72,6 +103,55 @@
 
   <p class="footer-note">Prefer to use the app? <a href="index.html">Open HOBS Companion</a></p>
 </div>
+
+<section class="band" id="donorsBand" style="background:#FFFFFF;" hidden>
+  <div class="in">
+    <h2>Our donors</h2>
+    <p id="donorsCount" style="color:#5C6B94;font-size:14px;margin:4px 0 12px;"></p>
+    <div id="donorsList"></div>
+    <button type="button" class="more" id="donorsMore" aria-expanded="false" hidden></button>
+  </div>
+</section>
+
+<section class="band" style="background:#2E5090;">
+  <div class="in">
+    <h2 style="color:#FFFFFF;text-align:center;">Real Stories from Real People</h2>
+    <p style="color:#FFFFFF;text-align:center;font-size:14px;line-height:1.6;margin:6px 0 18px;">Every review is from a real person who trusted us with their mental health journey.</p>
+    <div id="reviewsList">
+      <div class="rev"><p class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</p><p class="words">“I really love how the people in here treat me, I had been having a really hard time in life until I stumbled upon this and then? well I found my safe place and it was the best thing I ever did, my mental health has never been better , please take it from a fellow human being, this place is absolutely worth a shot you wont regret it”</p><div class="d-row"><div class="av" aria-hidden="true">A</div><p class="d-who d-name">Ananaya thakur</p><svg width="18" height="18" viewBox="0 0 24 24" role="img" aria-label="Google review"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg></div></div>
+      <div class="rev"><p class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</p><p class="words">“HOBS foundation helped me at a time, when I had no one else to turn to. They understood my needs, and provided me with me a therapist that helped me heal significantly. I have always received compassion from everyone involved there. It is definitely a good place to find your match according to your problems. They'll always be in my prayers for helping me during my distressful time.”</p><div class="d-row"><div class="av" aria-hidden="true">S</div><p class="d-who d-name">Soumya Mohapatra</p><svg width="18" height="18" viewBox="0 0 24 24" role="img" aria-label="Google review"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg></div></div>
+    </div>
+    <p style="text-align:center;margin-top:16px;"><a href="https://www.google.com/maps/place/Home+of+Beautiful+Souls+Foundation/@23.0226,72.5714,15z/data=!4m8!3m7!1s0x395e81b4bc4bb2ad:0x90c137f0a3c3d802!8m2!3d23.0226!4d72.5714!9m1!1b1" target="_blank" rel="noopener" style="color:#FDB913;font-weight:700;font-size:14px;">Read other reviews on Google</a></p>
+  </div>
+</section>
+
+<section class="band" style="background:#FEF3D8;">
+  <div class="in">
+    <h2 style="text-align:center;">Our Impact</h2>
+    <div class="nums">
+      <div><strong>2.5M+</strong>People Reached</div>
+      <div><strong>65,000+</strong>Therapy Hours</div>
+      <div><strong>6+</strong>Years of Impact</div>
+      <div><strong>50+</strong>Partner Organisations</div>
+      <div><strong>100%</strong>Sliding-Scale Access</div>
+    </div>
+  </div>
+</section>
+
+<footer class="band site-footer">
+  <div class="in">
+    <p style="font-size:17px;font-weight:700;margin-bottom:8px;">Home of Beautiful Souls Foundation</p>
+    <p>A survivor-led Mental Health NGO &amp; Clinical Care Center in Ahmedabad, providing accessible, inclusive, and stigma-free psychiatric and psychological care across Gujarat.</p>
+    <span class="badge">Staffed by RCI-Licensed Clinical Psychologists</span>
+    <div class="cols"><div><h3>Explore</h3><a href="https://homeofbeautifulsouls.com/">Home</a><a href="https://homeofbeautifulsouls.com/about-us/">About Us</a><a href="https://homeofbeautifulsouls.com/free-mental-health-test-online/">Free Screening Tests</a><a href="https://homeofbeautifulsouls.com/corporate-mental-health-program-india/">Corporate Programs</a><a href="https://homeofbeautifulsouls.com/blogs/">Blogs</a></div><div><h3>Our Services</h3><a href="https://homeofbeautifulsouls.com/online-therapy-india/">Psychotherapy &amp; Counseling</a><a href="https://homeofbeautifulsouls.com/online-therapy-india/">Psychiatric Consultation</a><a href="https://homeofbeautifulsouls.com/free-mental-health-screening-for-high-school-students/">Child &amp; Adolescent Psychology</a><a href="https://homeofbeautifulsouls.com/queer-affirmative-therapy-in-india/">LGBTQ+ Affirmative Therapy</a><a href="https://homeofbeautifulsouls.com/body-doubling-adhd/">Body Doubling (ADHD)</a></div></div>
+    <h3>Visit / Contact</h3>
+    <p style="padding:7px 0;">319, New Maharathi Society, behind Community Hall, Sardarnagar, Ahmedabad, Gujarat 382475</p>
+    <a href="tel:+918320470976">+91 83204 70976</a>
+    <p style="padding:7px 0;">Mon–Sat, 9:00 AM – 5:00 PM</p>
+    <a class="wa" href="https://wa.me/918320470976" target="_blank" rel="noopener">Chat on WhatsApp</a>
+    <p class="legal">© 2026 Home of Beautiful Souls Foundation. All rights reserved.<br><strong>Registered Non-Profit Mental Health Organisation</strong> — Ahmedabad, Gujarat, India</p>
+  </div>
+</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
@@ -116,7 +196,43 @@
       document.getElementById('progressFill').style.width = pct + '%';
       document.getElementById('raisedLabel').textContent = '₹' + raised.toLocaleString('en-IN') + ' raised';
       document.getElementById('goalLabel').textContent = 'of ₹' + parseFloat(c.goal_amount).toLocaleString('en-IN') + ' goal';
+      loadDonors(c.id);
     });
+  }
+
+  // #2001: only confirmed payments, names already shortened or hidden by the database (public_donors).
+  function loadDonors(campaignId){
+    sb.rpc('public_donors', { p_campaign: campaignId }).then(function(res){
+      var rows = (!res.error && res.data) || [];
+      document.getElementById('donorsBand').hidden = rows.length === 0;
+      if(!rows.length) return;
+      document.getElementById('donorsCount').textContent = rows.length + (rows.length === 1 ? ' donation so far' : ' donations so far');
+      var list = document.getElementById('donorsList');
+      list.textContent = '';
+      function add(parent, tag, cls, text){ var e = document.createElement(tag); e.className = cls; e.textContent = text || ''; parent.appendChild(e); return e; }
+      rows.forEach(function(d){
+        var row = add(list, 'div', 'd-row');
+        add(row, 'div', 'av', d.name === 'Anonymous' ? '♥' : Array.from(d.name)[0].toUpperCase()).setAttribute('aria-hidden', 'true');
+        var who = add(row, 'div', 'd-who');
+        add(who, 'p', 'd-name', d.name);
+        add(who, 'p', 'd-date', new Date(d.donated_on + 'T00:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }));
+        add(row, 'p', 'd-amt', '₹' + parseFloat(d.amount).toLocaleString('en-IN'));
+      });
+      showMore('donorsMore', list, 5);
+    });
+  }
+
+  function showMore(btnId, list, first){
+    var btn = document.getElementById(btnId), items = Array.from(list.children);
+    var open = btn.getAttribute('aria-expanded') === 'true';
+    function paint(){
+      items.forEach(function(el, i){ el.hidden = !open && i >= first; });
+      btn.hidden = items.length <= first;
+      btn.textContent = open ? 'Show less' : 'Show all ' + items.length;
+      btn.setAttribute('aria-expanded', String(open));
+    }
+    btn.onclick = function(){ open = !open; paint(); };
+    paint();
   }
   loadCampaign();
 
@@ -176,7 +292,7 @@
 
     fetch('https://adjvptkzyckkvewbfmzf.supabase.co/functions/v1/create-razorpay-order', {
       method: 'POST', headers: {'Content-Type':'application/json'},
-      body: JSON.stringify({ campaign_id: activeCampaign.id, amount: pendingAmount, donor_name: pendingName || null, donor_email: pendingEmail })
+      body: JSON.stringify({ campaign_id: activeCampaign.id, amount: pendingAmount, donor_name: pendingName || null, donor_email: pendingEmail, show_name: !document.getElementById('donateAnon').checked })
     }).then(function(r){ return r.json(); }).then(function(order){
       btn.disabled = false;
       btn.textContent = 'Continue to Payment';
@@ -203,6 +319,7 @@
           document.getElementById('statusMsg').style.color = '#3B8F63';
           document.getElementById('donateAmount').value = '';
           document.getElementById('donorName').value = '';
+          document.getElementById('donateAnon').checked = false;
           setTimeout(loadCampaign, 3000); // give the webhook a moment to land, then refresh the total
         },
         modal: {
